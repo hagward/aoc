@@ -1,33 +1,21 @@
 with open("input/04.txt") as f:
     lines = f.read().splitlines()
 
-colors = "roygbv"
+def solve(s):
+    for i in range(1, len(s) + 1):
+        chars = {k: set() for k in range(i)}
+        found = True
+        for j in range(len(s)):
+            if s[j] != "?":
+                chars[j % i].add(s[j])
+                if len(chars[j % i]) > 1:
+                    found = False
+                    break
+        if found:
+            return i
 
-def solve(substr, s):
-    if impossible(substr, s):
-        return 9999999
-    if check(substr, s):
-        return len(substr)
-    return min([solve(substr + c, s) for c in colors])
+p1 = sum([solve(line) for line in lines])
+print(p1)
 
-def impossible(substr, s):
-    if len(substr) > len(s):
-        return True
-    for i in range(len(substr)):
-        if s[i] != "?" and s[i] != substr[i]:
-            return True
-    return False
-
-def check(substr, s):
-    if len(substr) == 0:
-        return False
-    for i in range(len(s)):
-        if s[i] == "?":
-            continue
-        if substr[i % len(substr)] != s[i]:
-            return False
-    return True
-
-ans = sum([solve("", line) for line in lines])
-
-print(ans)
+p2 = solve("".join(lines))
+print(p2)
