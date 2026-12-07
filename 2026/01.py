@@ -1,12 +1,11 @@
-with open("input/01.txt") as f:
-    lines = f.read().splitlines()
+from collections import Counter
 
-ans = {}
+with open("input/01.txt") as f:
+    lines = map(int, f.read().splitlines())
+
+ans = Counter()
 for line in lines:
-    if line in ans:
-        ans[line] += 1
-    else:
-        ans[line] = 1
-s = sorted(ans, key=ans.get, reverse=True)
-print(int(s[0]) * int(s[1]) * int(s[2]))
-print(int(s[-1]) * int(s[-2]) * int(s[-3]))
+    ans[line] += 1
+ans = sorted(ans, key=ans.get)
+print(ans[-1] * ans[-2] * ans[-3])
+print(ans[0] * ans[1] * ans[2])
